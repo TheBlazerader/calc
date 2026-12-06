@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- ══ CHARACTER SET & VIEWPORT — always first ══ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="block-all-mixed-content">
+
+    <!-- ══ PRIMARY SEO ══ -->
+    <title>Blooket Calculator and Simulator | iBlooket</title>
+    <meta name="description" content="Calculate your chances of getting rare Blooks and simulate pack openings with our advanced Blooket Calculator. Using verified drop rates, the iBlooket Calculator is the most accurate Blooket pack simulator available.">
+    <meta name="keywords" content="Blooket, blooket calculator, blooket pack simulator, blooket expected value, blooket pack opening, blooket odds, blooket chroma">
+
+    <link rel="canonical" href="https://iblooket.com/calculator">
+
+    <!-- ══ OPEN GRAPH (Facebook, Discord, most link previews) ══ -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://iblooket.com/calculator">
+    <meta property="og:title" content="Blooket Calculator and Simulator | iBlooket">
+    <meta property="og:description" content="Calculate the odds of any Blooket pack and simulate openings instantly. Fast, free, and accurate">
+    <meta property="og:image" content="https://iblooket.com/og-image.png"> <!-- 1200×630px recommended -->
+    <meta property="og:site_name" content="iBlooket">
+
+    <!-- ══ TWITTER / X CARD ══ -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://iblooket.com/calculator">
+    <meta name="twitter:title" content="Blooket Calculator and Simulator | iBlooket">
+    <meta name="twitter:description" content="Calculate the odds of any Blooket pack and simulate openings instantly. Fast, free, and accurate">
+    <meta name="twitter:image" content="https://iblooket.com/og-image.png">
+
+    <!-- ══ ICONS ══ -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" href="media/appletouch.png">
+
+    <!-- ══ FONTS — all self-hosted (css/fonts.css, media/fonts/) ══ -->
+    <!-- Titan One is self-hosted (css/fonts.css) - the Google copy sometimes failed on iPhones -->
+    <link rel="preload" href="/media/fonts/titan-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/fonts.css">
+
+    <!-- ══ STYLES ══ -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/calculator.css">
+
+    <!-- ══ ANALYTICS — load last, non-blocking ══ -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PRL86L2XH4"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){ dataLayer.push(arguments); }
+        // many visitors are kids: no Google signals (cross-device / demographics) and no ad
+        // personalization from analytics data. in the EEA, UK and Switzerland nothing is stored
+        // until a consent tool grants it (GA then only sends cookieless pings)
+        gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500, region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'] });
+        gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+        gtag('js', new Date());
+        gtag('config', 'G-PRL86L2XH4', { allow_google_signals: false, allow_ad_personalization_signals: false });
+    </script>
+    <script type="text/javascript" async data-noptimize="1" data-cfasync="false"
+        src="//scripts.pubnation.com/tags/3af44691-18fc-40d1-aab5-663ec373482f.js"></script>
+
+    <!-- ══ SCRIPTS ══ -->
+    <script type="module" src="js/packdata.js?v=10" defer></script>
+    <script src="/js/navbar.js" defer></script>
+    <script src="/js/footer.js" defer></script>
+    <script src="js/animations.js"></script>
+    <script type="module" src="/js/splash.js"></script>
+    <script type="module" src="js/calculator.js" defer></script>
+
+    <!-- ══ JSON-LD Structured Data ══ -->
+    <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Blooket Pack Calculator and Simulator",
+    "url": "https://iblooket.com/calculator",
+    "description": "Calculate the expected value of Blooket packs and simulate pack openings.",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "isAccessibleForFree": true,
+    "inLanguage": "en",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "iBlooket", "url": "https://iblooket.com" }
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://iblooket.com" },
+        { "@type": "ListItem", "position": 2, "name": "Calculator and Simulator", "item": "https://iblooket.com/calculator" }
+    ]
+    }
+    </script>
+</head>
+<body>
+    <div class="content">
+        <div class="bgBlooks"></div>
+        <h1>Blooket Calculator and Simulator</h1>
+        <div class="whiteblock">
+            <h2>1. Choose Token Amount</h2>
+            <div class="row">
+                <h3>Token Amount:</h3>
+                <input class="userInput" type="number" id="tokenAmount" value="1000" min="1" placeholder="0">
+            </div>
+        </div>
+        <div class="whiteblock">
+            <h2>2. Select a Pack</h2>
+            <div class="row">
+                <h3>Selected Pack:</h3>
+                <button type="button" class="userInput" id="packPickerBtn"></button>
+            </div>
+        </div>
+        <div class="whiteblock">
+            <h2>3. Resell Blooks?</h2>
+            <div class="row">
+                <h3>Resell Blooks:</h3>
+                <label class="switch">
+                <input type="checkbox">
+                <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+        <div class="whiteblock">
+            <h2>4. Select Type</h2>
+            <div class="row dynamicflex">
+                <button class="btn cyan" id="calculateBtn" onclick="playBrandIntro()">Calculate</button>
+                <button class="btn cyan" id="simulateBtn" onclick="playBrandIntro()">Simulate</button>
+            </div>
+        </div>
+        <div class="also-try-section" id="alsoTry"></div>
+        <div class="clearblock description">
+            <h2>How to Optimize Your Blooket Strategy</h2>
+            <p>
+            The best way to optimize your Blooket strategy is to understand the expected value of each pack and how it can help you grow your collection. By using this calculator, you can determine which packs offer the best chance of getting chromas or other rare blooks, allowing you to make informed decisions about which packs to open.
+            </p>
+
+            <p>
+            Additionally, simulating pack openings can give you a better idea of the potential outcomes and help you set realistic expectations for your token gains. Remember, this tool uses math to predict pack results, and does not tell you exactly which blooks you are going to get.
+            </p>
+
+            <p>
+            Generally, the Ice Monsters Pack has the best chance of yielding chromas, but seasonal packs can also be a good option when they are available because of their exclusive chromas that can only be obtained from those packs and often do not come back the next year.
+            </p>
+
+            <p>
+            It's important to consider your current collection and which blooks you need when deciding which packs to open. Use the expected value calculations to guide your choices and maximize your Blooket collection!
+            </p>
+        </div>
+    </div>
+    <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="resultsModal">
+        <button class="modal-close" id="modalClose">✕</button>
+        <h2 id="modalTitle">Results</h2>
+        <div class="modal-body" id="modalBody"></div>
+    </div>
+</div>
+<div class="modal-overlay" id="packModalOverlay">
+    <div class="modal" id="packModal">
+        <button class="modal-close" id="packModalClose">✕</button>
+        <h2>Select a Pack</h2>
+        <div class="pack-grid" id="packGrid"></div>
+    </div>
+</div>
+<div id="brand-intro-overlay">
+  <svg viewBox="0 0 508 285.75001" preserveAspectRatio="xMidYMid slice">
+    <rect id="mainpanel" style="fill:#0bc2cf;fill-opacity:1;fill-rule:evenodd;stroke-width:0.344552"
+      width="762.6228" height="571.26788" x="-172.94501" y="-81.887253" transform="rotate(-15)" />
+    <rect id="stripe2" style="fill:#6ddae1;fill-opacity:1;fill-rule:evenodd;stroke-width:0.264583"
+      width="47.52322" height="740.80316" x="245.33919" y="-349.75955" transform="rotate(30)" />
+    <rect id="stripe1" style="fill:#6ddae1;fill-opacity:1;fill-rule:evenodd;stroke-width:0.147034"
+      width="14.676309" height="740.80316" x="315.32898" y="-401.01007" transform="rotate(30)" />
+    <g id="logo">
+      <g id="logo-shadow" style="fill:#04a5af;stroke-width:1.39331">
+        <path d="m 228.22011,151.83408 v 41.74068 q 0,0.93134 -4.91067,1.52401 -4.826,0.508 -9.99067,0.508 -5.08001,0 -6.60401,-0.42334 -1.43933,-0.508 -1.43933,-1.60867 v -40.21668 q 0,-1.86267 4.74134,-3.64067 4.826,-1.86266 10.49867,-1.86266 7.70467,0 7.70467,3.97933 z m -11.51467,-22.26734 q 5.588,0 8.72067,1.69333 3.21733,1.60867 3.21733,5.92667 0,7.62 -11.85334,7.62 -11.85334,0 -11.85334,-7.62 0,-7.62 11.76868,-7.62 z" />
+        <path d="m 272.7476,195.60677 h -26.26774 q -5.9972,0 -8.03624,-0.83961 -2.03905,-0.83961 -2.03905,-2.63877 V 115.0044 q 0,-5.75731 34.66381,-5.75731 19.91071,0 27.46718,3.8382 7.67642,3.95816 9.83541,10.0753 1.19944,3.59832 1.19944,8.39608 0,9.35563 -3.23849,14.03345 -3.11854,4.67781 -6.83681,5.27753 5.63737,1.19944 9.35563,5.51743 3.71827,4.31798 3.71827,14.63317 0,11.9944 -7.31659,17.75171 -6.35703,5.03765 -19.43092,6.35703 -5.51743,0.47978 -13.0739,0.47978 z m 0.11994,-52.29559 q 6.11715,0 6.11715,-8.15619 0,-4.0781 -1.67922,-5.9972 -1.55927,-2.03905 -3.59832,-2.03905 h -3.83821 v 16.19244 z m -2.9986,34.42393 h 2.9986 q 6.11715,0 6.11715,-8.15619 0,-4.0781 -1.67922,-5.9972 -1.55927,-2.03905 -3.59832,-2.03905 h -3.83821 z" />
+      </g>
+      <g id="logo-main" style="fill:#ffffff;stroke-width:1.39331">
+        <path d="m 222.84878,146.04848 v 41.74069 q 0,0.93133 -4.91066,1.524 -4.82601,0.508 -9.99068,0.508 -5.08,0 -6.604,-0.42334 -1.43933,-0.508 -1.43933,-1.60866 v -40.21669 q 0,-1.86266 4.74133,-3.64067 4.82601,-1.86266 10.49867,-1.86266 7.70467,0 7.70467,3.97933 z m -11.51467,-22.26734 q 5.588,0 8.72067,1.69333 3.21734,1.60867 3.21734,5.92667 0,7.62001 -11.85334,7.62001 -11.85334,0 -11.85334,-7.62001 0,-7.62 11.76867,-7.62 z" />
+        <path d="m 267.37628,189.82117 h -26.26774 q -5.9972,0 -8.03625,-0.83961 -2.03904,-0.83961 -2.03904,-2.63877 V 109.2188 q 0,-5.75731 34.66381,-5.75731 19.91071,0 27.46718,3.8382 7.67641,3.95816 9.83541,10.0753 1.19944,3.59832 1.19944,8.39608 0,9.35563 -3.23849,14.03345 -3.11855,4.67781 -6.83681,5.27753 5.63737,1.19944 9.35563,5.51743 3.71827,4.31798 3.71827,14.63317 0,11.9944 -7.31659,17.75171 -6.35703,5.03765 -19.43093,6.35703 -5.51742,0.47978 -13.07389,0.47978 z m 0.11994,-52.29559 q 6.11715,0 6.11715,-8.15619 0,-4.0781 -1.67922,-5.9972 -1.55927,-2.03905 -3.59832,-2.03905 h -3.83821 v 16.19244 z m -2.9986,34.42393 h 2.9986 q 6.11715,0 6.11715,-8.15619 0,-4.0781 -1.67922,-5.9972 -1.55927,-2.03905 -3.59832,-2.03905 h -3.83821 z" />
+      </g>
+    </g>
+  </svg>
+</div>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"57df3f5277b847c9921e19bf7d0f3da4","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
