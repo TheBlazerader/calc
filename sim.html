@@ -4197,7 +4197,7 @@ body.hacker .po-btn-ghost {
 
                 <label class="po-buy-qty">
                     Purchase Quantity:
-                    <input type="number" id="buyQty" min="1" max="1000" step="1" value="1" inputmode="numeric">
+                    <input type="number" id="buyQty" min="1" step="1" value="1" inputmode="numeric">
                 </label>
                 <div class="po-buy-steps">
                     <button class="po-chip" data-add="-1">−1</button>
@@ -8275,10 +8275,14 @@ const buyModal = document.getElementById('buyModal'),
     buyPackImg = document.getElementById('buyPackImg'),
     buyPackIcon = document.getElementById('buyPackIcon'),
     buyRatesToggle = document.getElementById('buyRatesToggle');
+// Normal animated purchases retain the original 1,000-pack limit. Quick Open has a
+// higher practical ceiling so large batches can be simulated without risking a browser lockup.
 const MAX_QTY = 1000;
+const MAX_QUICK_QTY = 100000;
 let buying = null;
 
-const clampQty = n => Math.min(MAX_QTY, Math.max(1, Math.floor(n) || 1));
+const currentMaxQty = () => quickOpen ? MAX_QUICK_QTY : MAX_QTY;
+const clampQty = n => Math.min(currentMaxQty(), Math.max(1, Math.floor(Number(n)) || 1));
 
 function openBuy(def) {
     buying = def;
@@ -8304,10 +8308,12 @@ function closeBuy() {
 }
 
 function setQty(n) {
+    const maxQty = currentMaxQty();
     const qty = clampQty(n);
+    buyQty.max = maxQty;
     buyQty.value = qty;
     document.querySelectorAll('#buyModal [data-add="-1"]').forEach(b => (b.disabled = qty <= 1));
-    document.querySelectorAll('#buyModal [data-add]:not([data-add="-1"])').forEach(b => (b.disabled = qty >= MAX_QTY));
+    document.querySelectorAll('#buyModal [data-add]:not([data-add="-1"])').forEach(b => (b.disabled = qty >= maxQty));
     document.querySelectorAll('#buyModal [data-set]').forEach(b => (b.disabled = qty === +b.dataset.set));
     const total = (qty * buying.price).toLocaleString();
     document.getElementById('buyBtn').innerHTML = `Buy ${qty} for <img src="https://iblooket.com/media/token.svg" alt="tokens"> ${total}`;
@@ -8719,6 +8725,8 @@ editToggle.addEventListener('change', () => {
 quickToggle.addEventListener('change', () => {
     quickOpen = quickToggle.checked;
     store.set('po-quick-open', quickOpen);
+    // If the purchase dialog is already open, immediately apply the new quantity ceiling.
+    if (!buyModal.hidden && buying) setQty(buyQty.value);
 });
 accurateToggle.addEventListener('change', () => {
     accurateRates = accurateToggle.checked;
